@@ -15,7 +15,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
 
   <!-- Custom Theme CSS -->
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}" />
 </head>
 <body>
   <main class="auth-wrapper">
@@ -126,20 +126,20 @@
             <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
           </button>
 
-          <a href="dashboard.html" class="btn btn-outline-brand w-100 mb-4">
+          <a href="{{ route('dashboard') }}" class="btn btn-outline-brand w-100 mb-4">
             Preview Dashboard Directly
           </a>
         </form>
 
         <p class="text-center text-muted small mb-0">
           Don't have an account?
-          <a href="register.html" class="fw-bold">Create an account</a>
+          <a href="{{ route('register') }}" class="fw-bold">Create an account</a>
         </p>
       </div>
     </div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/app.js"></script>
+  <script src="{{ asset('js/index.js') }}"></script>
 </body>
 </html>

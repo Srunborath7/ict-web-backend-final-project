@@ -10,4 +10,19 @@ class WebController extends Controller
     {
         return view('login');
     }
+
+    public function register()
+    {
+        return view('register');
+    }
+
+    public function dashboard()
+    {
+        return view('admin.dashborad');
+    }
+
+    public function category()
+    {
+        return view('admin.category');
+    }
 }

@@ -15,7 +15,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
 
   <!-- Custom Theme CSS -->
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}" />
 </head>
 <body>
   <main class="auth-wrapper">
@@ -176,13 +176,13 @@
 
         <p class="text-center text-muted small mb-0">
           Already have an account?
-          <a href="login.html" class="fw-bold">Sign in here</a>
+          <a href="{{ route('login') }}" class="fw-bold">Sign in here</a>
         </p>
       </div>
     </div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/app.js"></script>
+  <script src="{{ asset('js/index.js') }}"></script>
 </body>
 </html>
