@@ -73,13 +73,24 @@
           <p class="text-muted mb-0">Fill in your details below to get started.</p>
         </div>
 
-        <form id="registerForm" action="login.html" method="get" novalidate>
+        @if ($errors->any())
+          <div class="alert alert-danger py-2 px-3 small mb-3" role="alert">
+            <ul class="mb-0 ps-3">
+              @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+              @endforeach
+            </ul>
+          </div>
+        @endif
+
+        <form id="registerForm" action="{{ route('register.post') }}" method="POST" novalidate>
+          @csrf
           <div class="row g-3">
             <div class="col-md-6">
               <label for="firstName" class="form-label fw-semibold small">First Name</label>
               <div class="input-group input-icon-group">
                 <span class="input-group-text"><i class="bi bi-person"></i></span>
-                <input type="text" class="form-control" id="firstName" placeholder="Sokha" required />
+                <input type="text" class="form-control" id="firstName" name="first_name" value="{{ old('first_name') }}" placeholder="Sokha" required />
               </div>
             </div>
 
@@ -87,7 +98,7 @@
               <label for="lastName" class="form-label fw-semibold small">Last Name</label>
               <div class="input-group input-icon-group">
                 <span class="input-group-text"><i class="bi bi-person"></i></span>
-                <input type="text" class="form-control" id="lastName" placeholder="Dara" required />
+                <input type="text" class="form-control" id="lastName" name="last_name" value="{{ old('last_name') }}" placeholder="Dara" required />
               </div>
             </div>
 
@@ -95,7 +106,7 @@
               <label for="registerEmail" class="form-label fw-semibold small">Email Address</label>
               <div class="input-group input-icon-group">
                 <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                <input type="email" class="form-control" id="registerEmail" placeholder="name@ictcenter.edu" required />
+                <input type="email" class="form-control" id="registerEmail" name="email" value="{{ old('email') }}" placeholder="name@ictcenter.edu" required />
               </div>
             </div>
 
@@ -103,11 +114,11 @@
               <label for="userRole" class="form-label fw-semibold small">Role / Department</label>
               <div class="input-group input-icon-group">
                 <span class="input-group-text"><i class="bi bi-briefcase"></i></span>
-                <select class="form-select" id="userRole" required>
-                  <option value="" selected disabled>Select your role</option>
-                  <option value="student">Student</option>
-                  <option value="instructor">Instructor</option>
-                  <option value="admin">Administrator</option>
+                <select class="form-select" id="userRole" name="role" required>
+                  <option value="" {{ old('role') ? '' : 'selected' }} disabled>Select your role</option>
+                  <option value="student" {{ old('role') === 'student' ? 'selected' : '' }}>Student</option>
+                  <option value="instructor" {{ old('role') === 'instructor' ? 'selected' : '' }}>Instructor</option>
+                  <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Administrator</option>
                 </select>
               </div>
             </div>
@@ -120,6 +131,7 @@
                   type="password"
                   class="form-control"
                   id="registerPassword"
+                  name="password"
                   placeholder="Min. 6 characters"
                   minlength="6"
                   required
@@ -143,6 +155,7 @@
                   type="password"
                   class="form-control"
                   id="confirmPassword"
+                  name="password_confirmation"
                   placeholder="Repeat password"
                   minlength="6"
                   required
@@ -162,7 +175,7 @@
           <div id="registerError" class="alert alert-danger py-2 px-3 small mt-3 d-none" role="alert"></div>
 
           <div class="form-check my-4">
-            <input class="form-check-input" type="checkbox" id="agreeTerms" required />
+            <input class="form-check-input" type="checkbox" id="agreeTerms" name="terms" value="1" required />
             <label class="form-check-label small text-muted" for="agreeTerms">
               I agree to the <a href="#" class="fw-semibold">Terms of Service</a> and
               <a href="#" class="fw-semibold">Privacy Policy</a>

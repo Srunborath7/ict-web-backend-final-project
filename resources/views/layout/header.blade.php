@@ -50,10 +50,13 @@
   </nav>
 
   <div class="sidebar-footer">
-    <a href="{{ route('login') }}" class="sidebar-link mb-0">
-      <i class="bi bi-box-arrow-left"></i>
-      <span>Sign Out</span>
-    </a>
+    <form action="{{ route('logout') }}" method="POST" class="m-0">
+      @csrf
+      <button type="submit" class="sidebar-link mb-0 w-100 border-0 bg-transparent text-start">
+        <i class="bi bi-box-arrow-left"></i>
+        <span>Sign Out</span>
+      </button>
+    </form>
   </div>
 </aside>
 
@@ -118,10 +121,12 @@
           data-bs-toggle="dropdown"
           aria-expanded="false"
         >
-          <div class="avatar-circle">AD</div>
+          <div class="avatar-circle">
+            {{ strtoupper(substr(auth()->user()->name ?? 'AD', 0, 2)) }}
+          </div>
           <div class="text-start d-none d-md-block">
-            <div class="fw-semibold small lh-sm">Admin User</div>
-            <div class="text-muted" style="font-size: 0.74rem;">Coordinator</div>
+            <div class="fw-semibold small lh-sm">{{ auth()->user()->name ?? 'Admin User' }}</div>
+            <div class="text-muted" style="font-size: 0.74rem;">{{ ucfirst(auth()->user()->role ?? 'Coordinator') }}</div>
           </div>
           <i class="bi bi-chevron-down small text-muted d-none d-md-inline"></i>
         </button>
@@ -138,9 +143,12 @@
           </li>
           <li><hr class="dropdown-divider" /></li>
           <li>
-            <a class="dropdown-item rounded-2 small text-danger" href="{{ route('login') }}">
-              <i class="bi bi-box-arrow-left me-2"></i>Sign Out
-            </a>
+            <form action="{{ route('logout') }}" method="POST" class="m-0">
+              @csrf
+              <button type="submit" class="dropdown-item rounded-2 small text-danger">
+                <i class="bi bi-box-arrow-left me-2"></i>Sign Out
+              </button>
+            </form>
           </li>
         </ul>
       </div>

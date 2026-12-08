@@ -73,7 +73,20 @@
           <p class="text-muted mb-0">Enter your credentials to access your dashboard.</p>
         </div>
 
-        <form id="loginForm" action="dashboard.html" method="get" novalidate>
+        @if (session('success'))
+          <div class="alert alert-success py-2 px-3 small mb-3" role="alert">
+            {{ session('success') }}
+          </div>
+        @endif
+
+        @if ($errors->any())
+          <div class="alert alert-danger py-2 px-3 small mb-3" role="alert">
+            {{ $errors->first() }}
+          </div>
+        @endif
+
+        <form id="loginForm" action="{{ route('login.post') }}" method="POST" novalidate>
+          @csrf
           <div class="mb-3">
             <label for="loginEmail" class="form-label fw-semibold small">Email Address</label>
             <div class="input-group input-icon-group">
@@ -82,6 +95,8 @@
                 type="email"
                 class="form-control"
                 id="loginEmail"
+                name="email"
+                value="{{ old('email') }}"
                 placeholder="name@ictcenter.edu"
                 required
               />
@@ -99,6 +114,7 @@
                 type="password"
                 class="form-control"
                 id="loginPassword"
+                name="password"
                 placeholder="Enter your password"
                 required
               />
@@ -115,7 +131,7 @@
 
           <div class="d-flex justify-content-between align-items-center mb-4">
             <div class="form-check">
-              <input class="form-check-input" type="checkbox" id="rememberMe" checked />
+              <input class="form-check-input" type="checkbox" id="rememberMe" name="remember" value="1" checked />
               <label class="form-check-label small text-muted" for="rememberMe">
                 Remember me for 30 days
               </label>
