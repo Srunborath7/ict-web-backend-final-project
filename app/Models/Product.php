@@ -3,8 +3,6 @@
 namespace App\Models;
 
 use App\Traits\GeneratesProductCode;
-use Illuminate\Filesystem\FilesystemAdapter;
-use Illuminate\Support\Facades\Storage;
 use MongoDB\Laravel\Eloquent\Model;
 
 class Product extends Model
@@ -52,13 +50,6 @@ class Product extends Model
      */
     public function getImageUrlAttribute(): ?string
     {
-        if (! $this->image) {
-            return null;
-        }
-
-        /** @var FilesystemAdapter $disk */
-        $disk = Storage::disk('public');
-
-        return $disk->url($this->image);
+        return $this->image ? asset('storage/' . $this->image) : null;
     }
 }
