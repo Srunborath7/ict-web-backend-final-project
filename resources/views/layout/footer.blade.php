@@ -2,7 +2,7 @@
     <div>&copy; {{ date('Y') }} <strong>ICT Center</strong>. All rights reserved.</div>
     <div class="d-flex align-items-center gap-3">
       <a href="{{ route('dashboard') }}" class="text-muted">Dashboard</a>
-      <a href="{{ route('category') }}" class="text-muted">Categories</a>
+      <a href="{{ route('course') }}" class="text-muted">Courses</a>
     </div>
   </footer>
 </div>

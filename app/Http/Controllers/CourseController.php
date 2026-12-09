@@ -2,24 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
+use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
-class CategoryController extends Controller
+class CourseController extends Controller
 {
     /**
-     * Display a listing of categories.
+     * Display a listing of courses.
      */
     public function index()
     {
-        $categories = Category::latest()->get();
+        $courses = Course::latest()->get();
 
-        return view('admin.category', compact('categories'));
+        return view('admin.course', compact('courses'));
     }
 
     /**
-     * Store a newly created category in MongoDB.
+     * Store a newly created course in MongoDB.
      */
     public function store(Request $request)
     {
@@ -29,18 +29,18 @@ class CategoryController extends Controller
             'status' => 'required|in:Active,Draft',
         ]);
 
-        Category::create([
+        Course::create([
             'name' => $validated['name'],
             'slug' => Str::slug($validated['name']),
             'description' => $validated['description'] ?? '',
             'status' => $validated['status'],
         ]);
 
-        return redirect()->route('category')->with('success', 'Category created successfully.');
+        return redirect()->route('course')->with('success', 'Course created successfully.');
     }
 
     /**
-     * Update the specified category in MongoDB.
+     * Update the specified course in MongoDB.
      */
     public function update(Request $request, string $id)
     {
@@ -50,25 +50,25 @@ class CategoryController extends Controller
             'status' => 'required|in:Active,Draft',
         ]);
 
-        $category = Category::findOrFail($id);
-        $category->update([
+        $course = Course::findOrFail($id);
+        $course->update([
             'name' => $validated['name'],
             'slug' => Str::slug($validated['name']),
             'description' => $validated['description'] ?? '',
             'status' => $validated['status'],
         ]);
 
-        return redirect()->route('category')->with('success', 'Category updated successfully.');
+        return redirect()->route('course')->with('success', 'Course updated successfully.');
     }
 
     /**
-     * Remove the specified category from MongoDB.
+     * Remove the specified course from MongoDB.
      */
     public function destroy(string $id)
     {
-        $category = Category::findOrFail($id);
-        $category->delete();
+        $course = Course::findOrFail($id);
+        $course->delete();
 
-        return redirect()->route('category')->with('success', 'Category deleted successfully.');
+        return redirect()->route('course')->with('success', 'Course deleted successfully.');
     }
 }

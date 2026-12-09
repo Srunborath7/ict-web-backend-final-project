@@ -21,8 +21,8 @@ class WebController extends Controller
         return view('admin.dashborad');
     }
 
-    public function category()
+    public function course()
     {
-        return view('admin.category');
+        return view('admin.course');
     }
 }

@@ -16,4 +16,12 @@ class Category extends Model
         'description',
         'status',
     ];
+
+    /**
+     * Get the products belonging to this category.
+     */
+    public function products()
+    {
+        return $this->hasMany(Product::class, 'category_id');
+    }
 }

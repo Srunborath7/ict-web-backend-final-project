@@ -21,9 +21,9 @@
       <i class="bi bi-grid-1x2-fill"></i>
       <span>Dashboard</span>
     </a>
-    <a href="{{ route('category') }}" class="sidebar-link {{ request()->routeIs('category') ? 'active' : '' }}">
-      <i class="bi bi-tags-fill"></i>
-      <span>Category</span>
+    <a href="{{ route('course') }}" class="sidebar-link {{ request()->routeIs('course') ? 'active' : '' }}">
+      <i class="bi bi-journal-bookmark-fill"></i>
+      <span>Course</span>
     </a>
     <a href="{{ route('dashboard') }}#registrations" class="sidebar-link">
       <i class="bi bi-people-fill"></i>
