@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Traits\ApiResponseTrait;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
@@ -32,12 +33,13 @@ class AuthController extends Controller
         ]);
 
         $token = $user->createToken('api-token')->plainTextToken;
+        $cookie = Cookie::make('token', $token, 60 * 24, '/', null, false, true);
 
         return $this->successResponse([
             'user' => $user,
             'token' => $token,
             'token_type' => 'Bearer',
-        ], 'User registered successfully.', 201);
+        ], 'User registered successfully.', 201)->withCookie($cookie);
     }
 
     /**
@@ -57,12 +59,13 @@ class AuthController extends Controller
         }
 
         $token = $user->createToken('api-token')->plainTextToken;
+        $cookie = Cookie::make('token', $token, 60 * 24, '/', null, false, true);
 
         return $this->successResponse([
             'user' => $user,
             'token' => $token,
             'token_type' => 'Bearer',
-        ], 'Login successful.');
+        ], 'Login successful.')->withCookie($cookie);
     }
 
     /**
@@ -80,6 +83,7 @@ class AuthController extends Controller
     {
         $request->user()->currentAccessToken()?->delete();
 
-        return $this->successResponse(null, 'Logged out successfully.');
+        return $this->successResponse(null, 'Logged out successfully.')
+            ->withCookie(Cookie::forget('token'));
     }
 }

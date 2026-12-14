@@ -7,7 +7,6 @@ use App\Http\Requests\CreateCategoryRequest;
 use App\Models\Category;
 use App\Traits\ApiResponseTrait;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 class CategoryController extends Controller
 {
@@ -43,7 +42,6 @@ class CategoryController extends Controller
 
         $category = Category::create([
             'name' => $validated['name'],
-            'slug' => Str::slug($validated['name']),
             'description' => $validated['description'] ?? '',
             'status' => $validated['status'] ?? 'Active',
         ]);
@@ -82,22 +80,11 @@ class CategoryController extends Controller
             'status' => 'sometimes|required|in:Active,Draft',
         ]);
 
-        $data = [];
-
-        if (array_key_exists('name', $validated)) {
-            $data['name'] = $validated['name'];
-            $data['slug'] = Str::slug($validated['name']);
+        if ($request->has('description')) {
+            $validated['description'] = $validated['description'] ?? '';
         }
 
-        if (array_key_exists('description', $validated)) {
-            $data['description'] = $validated['description'] ?? '';
-        }
-
-        if (array_key_exists('status', $validated)) {
-            $data['status'] = $validated['status'];
-        }
-
-        $category->update($data);
+        $category->update($validated);
 
         return $this->successResponse($category->fresh(), 'Category updated successfully.');
     }

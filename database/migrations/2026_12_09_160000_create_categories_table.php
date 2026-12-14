@@ -12,7 +12,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('categories', function (Blueprint $collection) {
-            $collection->index('slug');
             $collection->index('status');
         });
     }
