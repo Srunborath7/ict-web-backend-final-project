@@ -49,4 +49,20 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Get the profile associated with the user (one-to-one).
+     */
+    public function profile()
+    {
+        return $this->hasOne(Profile::class, 'user_id');
+    }
+
+    /**
+     * Get the orders placed by the user.
+     */
+    public function orders()
+    {
+        return $this->hasMany(Order::class, 'user_id');
+    }
 }

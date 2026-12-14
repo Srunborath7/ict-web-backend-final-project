@@ -3,11 +3,12 @@
 namespace App\Models;
 
 use App\Traits\GeneratesProductCode;
+use App\Traits\HashBarcodeTrait;
 use MongoDB\Laravel\Eloquent\Model;
 
 class Product extends Model
 {
-    use GeneratesProductCode;
+    use GeneratesProductCode, HashBarcodeTrait;
 
     protected $connection = 'mongodb';
 
@@ -15,6 +16,7 @@ class Product extends Model
 
     protected $fillable = [
         'code',
+        'barcode',
         'category_id',
         'name',
         'qty',
@@ -43,6 +45,22 @@ class Product extends Model
     public function category()
     {
         return $this->belongsTo(Category::class, 'category_id');
+    }
+
+    /**
+     * Get the order details for the product.
+     */
+    public function orderDetails()
+    {
+        return $this->hasMany(OrderDetail::class, 'product_id');
+    }
+
+    /**
+     * Many-to-many relationship with orders through order_details.
+     */
+    public function orders()
+    {
+        return $this->belongsToMany(Order::class, 'order_details', 'product_id', 'order_id');
     }
 
     /**

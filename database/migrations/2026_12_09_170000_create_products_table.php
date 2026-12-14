@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $collection) {
             $collection->id();
             $collection->string('code')->unique();
+            $collection->string('barcode')->unique();
             $collection->string('name')->index();
             $collection->integer('qty')->default(0);
             $collection->float('price');
