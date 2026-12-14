@@ -28,7 +28,7 @@ class Profile extends Model
      */
     public function user()
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class, 'user_id', '_id');
     }
 
     /**

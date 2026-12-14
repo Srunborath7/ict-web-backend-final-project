@@ -44,15 +44,15 @@ class Product extends Model
      */
     public function category()
     {
-        return $this->belongsTo(Category::class, 'category_id');
+        return $this->belongsTo(Category::class, 'category_id', '_id');
     }
 
     /**
      * Get the order details for the product.
      */
-    public function orderDetails()
+    public function order_detail()
     {
-        return $this->hasMany(OrderDetail::class, 'product_id');
+        return $this->hasMany(OrderDetail::class, 'product_id', '_id');
     }
 
     /**
@@ -60,7 +60,7 @@ class Product extends Model
      */
     public function orders()
     {
-        return $this->belongsToMany(Order::class, 'order_details', 'product_id', 'order_id');
+        return $this->belongsToMany(Order::class, 'order_details', 'product_id', 'order_id', '_id', '_id');
     }
 
     /**

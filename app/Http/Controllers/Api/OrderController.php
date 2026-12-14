@@ -18,7 +18,7 @@ class OrderController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Order::with(['user', 'orderDetails.product'])->latest();
+        $query = Order::with(['user', 'order_detail.product'])->latest();
 
         if ($request->user()->role !== 'admin') {
             $query->where('user_id', $request->user()->id);
@@ -73,7 +73,7 @@ class OrderController extends Controller
         $order->update(['total_amount' => $totalAmount]);
 
         return $this->successResponse(
-            $order->load(['user', 'orderDetails.product']),
+            $order->load(['user', 'order_detail.product']),
             'Order created successfully.',
             201
         );
@@ -84,7 +84,7 @@ class OrderController extends Controller
      */
     public function show(Request $request, string $id)
     {
-        $order = Order::with(['user', 'orderDetails.product'])->find($id);
+        $order = Order::with(['user', 'order_detail.product'])->find($id);
 
         if (! $order) {
             return $this->notFoundResponse('Order not found.');
@@ -116,7 +116,7 @@ class OrderController extends Controller
         $order->update($validated);
 
         return $this->successResponse(
-            $order->fresh()->load(['user', 'orderDetails.product']),
+            $order->fresh()->load(['user', 'order_detail.product']),
             'Order updated successfully.'
         );
     }
@@ -132,7 +132,7 @@ class OrderController extends Controller
             return $this->notFoundResponse('Order not found.');
         }
 
-        $order->orderDetails()->delete();
+        $order->order_detail()->delete();
         $order->delete();
 
         return $this->successResponse(null, 'Order deleted successfully.');
