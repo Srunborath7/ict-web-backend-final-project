@@ -30,15 +30,15 @@ class Order extends Model
      */
     public function user()
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class, 'user_id', '_id');
     }
 
     /**
      * Get the order details for the order.
      */
-    public function orderDetails()
+    public function order_detail()
     {
-        return $this->hasMany(OrderDetail::class, 'order_id');
+        return $this->hasMany(OrderDetail::class, 'order_id', '_id');
     }
 
     /**
@@ -46,6 +46,6 @@ class Order extends Model
      */
     public function products()
     {
-        return $this->belongsToMany(Product::class, 'order_details', 'order_id', 'product_id');
+        return $this->belongsToMany(Product::class, 'order_details', 'order_id', 'product_id', '_id', '_id');
     }
 }
